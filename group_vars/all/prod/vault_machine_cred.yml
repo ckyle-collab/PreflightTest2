@@ -1,0 +1,8 @@
+---
+vault_machine_credential_name: "CoreyTest-CoreyTest"
+vault_machine_credential_username: "cloud-user"
+vault_machine_credential_ssh_key_data: |
+  
+vault_machine_credential_ssh_key_unlock: ""
+vault_machine_credential_become_method: "sudo"
+vault_machine_credential_become_username: "root"

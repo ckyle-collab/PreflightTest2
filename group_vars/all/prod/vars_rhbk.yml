@@ -1,0 +1,77 @@
+---
+components_env:
+  rhbk:
+    storage: synology-nfs-csi
+    rhbk_realm: rhlab
+    rhbk_no_log: false
+    cert_manager: true
+    rhbk_issuer_name: idm-acme
+    rhbk_issuer_kind: ClusterIssuer
+    rhbk_clients:
+      openshift-prod:
+        rhbk_client_name: OpenShift Prod
+        rhbk_description: Prod OIDC
+        rhbk_service_accounts_enabled: true
+        rhbk_public_client: false
+        rhbk_redirect_uris:
+        - https://oauth-openshift.{{ app_domain }}/oauth2callback/Keycloak/*
+        rhbk_web_origins:
+        - https://oauth-openshift.{{ app_domain }}
+      openshift_dev:
+        client_id: openshift-dev
+        rhbk_client_name: OpenShift Dev
+      grafana_client:
+        rhbk_client_name: Grafana Prod
+        rhbk_description: Prod Grafana OIDC
+        rhbk_service_accounts_enabled: true
+        rhbk_public_client: false
+        rhbk_redirect_uris:
+        - https://grafana.{{ app_domain }}/login/generic_oauth
+        - https://grafana.{{ app_domain }}/*
+        rhbk_web_origins:
+        - https://grafana.{{ app_domain }}
+    openshift_oidc_auth:
+      keycloak_client_id: openshift-prod
+      openshift_oidc_idp_name: Keycloak
+      issuer: https://keycloak.{{ app_domain }}/realms/rhlab
+      extra_scopes:
+      - openid
+      - email
+      - profile
+      - groups
+component_config:
+  rhbk:
+    hostname: ''
+    storage: ''
+    realm: ''
+    client: ''
+    idp_name: ''
+    idp_alias: ''
+    idp_provider: oidc
+    federation_name: ''
+    federation_provider: ldap
+    federation_ldap_url: ''
+    federation_bind_dn: ''
+    group_mapper_name: ''
+    group_mapper_claim: groups
+    client_scope_name: ''
+    client_scope_protocol: openid-connect
+    client_mapper_name: ''
+    client_mapper_claim: ''
+hostname: ''
+storage: ''
+realm: ''
+client: ''
+idp_name: ''
+idp_alias: ''
+idp_provider: oidc
+federation_name: ''
+federation_provider: ldap
+federation_ldap_url: ''
+federation_bind_dn: ''
+group_mapper_name: ''
+group_mapper_claim: groups
+client_scope_name: ''
+client_scope_protocol: openid-connect
+client_mapper_name: ''
+client_mapper_claim: ''

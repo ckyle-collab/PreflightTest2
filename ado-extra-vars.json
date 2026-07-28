@@ -1,0 +1,165 @@
+{
+  "component": "rhel,rhbk",
+  "components": [
+    "rhel",
+    "rhbk"
+  ],
+  "component_apps": {
+    "openshift": [],
+    "rhel": [
+      "rhbk"
+    ],
+    "patching": [],
+    "provision": []
+  },
+  "selected_component_apps": [
+    "rhel",
+    "rhbk",
+    "rhbk_realm",
+    "rhbk_client",
+    "rhbk_idp",
+    "rhbk_federation"
+  ],
+  "generate_env_vars_component": "rhel,rhbk",
+  "generate_playbook_repo_component": "rhel,rhbk",
+  "generate_aap_config_component": "rhel,rhbk",
+  "generate_env_vars_components": [
+    "rhel",
+    "rhbk",
+    "rhbk_realm",
+    "rhbk_client",
+    "rhbk_idp",
+    "rhbk_federation"
+  ],
+  "generate_playbook_repo_components": [
+    "rhel",
+    "rhbk",
+    "rhbk_realm",
+    "rhbk_client",
+    "rhbk_idp",
+    "rhbk_federation"
+  ],
+  "generate_aap_config_components": [
+    "rhel",
+    "rhbk",
+    "rhbk_realm",
+    "rhbk_client",
+    "rhbk_idp",
+    "rhbk_federation"
+  ],
+  "component_config": {
+    "rhbk": {
+      "hostname": "",
+      "storage": "",
+      "realm": "",
+      "client": "",
+      "idp_name": "",
+      "idp_alias": "",
+      "idp_provider": "oidc",
+      "federation_name": "",
+      "federation_provider": "ldap",
+      "federation_ldap_url": "",
+      "federation_bind_dn": "",
+      "federation_bind_password": "",
+      "group_mapper_name": "",
+      "group_mapper_claim": "groups",
+      "client_scope_name": "",
+      "client_scope_protocol": "openid-connect",
+      "client_mapper_name": "",
+      "client_mapper_claim": ""
+    },
+    "rhel": {
+      "hostname": ""
+    },
+    "rhbk_realm": {
+      "hostname": "",
+      "storage": ""
+    },
+    "rhbk_client": {
+      "hostname": "",
+      "storage": ""
+    },
+    "rhbk_idp": {
+      "hostname": "",
+      "storage": ""
+    },
+    "rhbk_federation": {
+      "hostname": "",
+      "storage": ""
+    }
+  },
+  "component_vars": {
+    "rhbk": {
+      "hostname": "",
+      "storage": "",
+      "realm": "",
+      "client": "",
+      "idp_name": "",
+      "idp_alias": "",
+      "idp_provider": "oidc",
+      "federation_name": "",
+      "federation_provider": "ldap",
+      "federation_ldap_url": "",
+      "federation_bind_dn": "",
+      "federation_bind_password": "",
+      "group_mapper_name": "",
+      "group_mapper_claim": "groups",
+      "client_scope_name": "",
+      "client_scope_protocol": "openid-connect",
+      "client_mapper_name": "",
+      "client_mapper_claim": ""
+    },
+    "rhel": {
+      "hostname": ""
+    },
+    "rhbk_realm": {
+      "hostname": "",
+      "storage": ""
+    },
+    "rhbk_client": {
+      "hostname": "",
+      "storage": ""
+    },
+    "rhbk_idp": {
+      "hostname": "",
+      "storage": ""
+    },
+    "rhbk_federation": {
+      "hostname": "",
+      "storage": ""
+    }
+  },
+  "component_options": {
+    "rhbk": [
+      "realm",
+      "client",
+      "idp",
+      "federation",
+      "group_mapper",
+      "client_scopes",
+      "client_mappers"
+    ],
+    "rhel": [
+      "compliance",
+      "stig"
+    ]
+  },
+  "machine_credential": {
+    "name": "CoreyTest-CoreyTest",
+    "username": "cloud-user",
+    "ssh_key_data": "",
+    "ssh_key_unlock": "",
+    "become_method": "sudo",
+    "become_username": "root"
+  },
+  "git_auto_push": true,
+  "git_skip_tls_verify": true,
+  "scm_tool": "github",
+  "git_auth_mode": "basic",
+  "skip_tls_verify": true,
+  "ansible_tls_verify": "false",
+  "ansible_verbosity": 0,
+  "ansible_verbosity_flag": "",
+  "encrypt_vault_files": false,
+  "bootstrap_hub_update_collection_only": false
+}

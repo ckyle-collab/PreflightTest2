@@ -1,0 +1,7 @@
+---
+component_config:
+  rhbk_idp:
+    hostname: ''
+    storage: ''
+hostname: ''
+storage: ''

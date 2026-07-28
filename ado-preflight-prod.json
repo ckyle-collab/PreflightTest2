@@ -1,0 +1,253 @@
+{
+  "scm_tool": "github",
+  "environment": "prod",
+  "domain": "prod.rhlab",
+  "ansible": {
+    "verbosity": 0
+  },
+  "git": {
+    "auto_push": true,
+    "skip_tls_verify": true,
+    "token": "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",
+    "username": "oauth2"
+  },
+  "vault": {
+    "encrypt": false
+  },
+  "components": [
+    "rhel",
+    "rhbk"
+  ],
+  "component_apps": {
+    "openshift": [],
+    "rhel": [
+      "rhbk"
+    ],
+    "patching": [],
+    "provision": []
+  },
+  "component_config": {
+    "rhbk": {
+      "hostname": "",
+      "storage": "",
+      "realm": "",
+      "client": "",
+      "idp_name": "",
+      "idp_alias": "",
+      "idp_provider": "oidc",
+      "federation_name": "",
+      "federation_provider": "ldap",
+      "federation_ldap_url": "",
+      "federation_bind_dn": "",
+      "federation_bind_password": "",
+      "group_mapper_name": "",
+      "group_mapper_claim": "groups",
+      "client_scope_name": "",
+      "client_scope_protocol": "openid-connect",
+      "client_mapper_name": "",
+      "client_mapper_claim": ""
+    },
+    "rhel": {
+      "hostname": ""
+    },
+    "rhbk_realm": {
+      "hostname": "",
+      "storage": ""
+    },
+    "rhbk_client": {
+      "hostname": "",
+      "storage": ""
+    },
+    "rhbk_idp": {
+      "hostname": "",
+      "storage": ""
+    },
+    "rhbk_federation": {
+      "hostname": "",
+      "storage": ""
+    }
+  },
+  "component_options": {
+    "rhbk": [
+      "realm",
+      "client",
+      "idp",
+      "federation",
+      "group_mapper",
+      "client_scopes",
+      "client_mappers"
+    ],
+    "rhel": [
+      "compliance",
+      "stig"
+    ]
+  },
+  "component_survey": {},
+  "collections": {
+    "infra_ado": true,
+    "ansible_controller": true,
+    "infra_aap_configuration": true,
+    "infra_controller_configuration": true,
+    "redhat_openshift": true,
+    "kubernetes_core": true,
+    "community_general": true,
+    "containers_podman": true
+  },
+  "tools": {
+    "ansible_core": true,
+    "ansible_navigator": true,
+    "git": true,
+    "podman": true,
+    "python": true,
+    "oc": true
+  },
+  "aap": {
+    "enabled": true,
+    "hostname": "https://aap-aap.apps.ocp.prod.rhlab",
+    "version": "26",
+    "organization": "CoreyTest",
+    "inventory": "CoreyTest-inventory",
+    "project": "CoreyTest-project",
+    "git_url": "https://github.com/ckyle-collab/PreflightTest2.git",
+    "git_branch": "main",
+    "execution_environment": "ee-supported-rhel9",
+    "vault_credential_name": "CoreyTest-vault",
+    "skip_tls_verify": true,
+    "project_sync_timeout": 45,
+    "project_sync_retries": 20,
+    "project_sync_delay": 5,
+    "project_playbook_wait_seconds": 45,
+    "hub_publish_ado_collection": false,
+    "hub_mark_ado_validated": false,
+    "hub_force_ado_collection_update": false,
+    "hub_update_collection_only": false,
+    "hub_push_ee": false,
+    "hub_ee_source_image": "ghcr.io/automation-development-office/ado-ee:latest",
+    "hub_ee_name": "ado-ee",
+    "hub_ee_tag": "latest",
+    "hub_ee_registry": "",
+    "hub_ee_pull": false,
+    "hub_ee_create_execution_environment": true,
+    "hub_ee_execution_environment_name": "",
+    "hub_ee_description": "",
+    "galaxy_setup_enabled": false,
+    "galaxy_hub_token": "",
+    "galaxy_user_account": {
+      "enabled": false,
+      "username": "",
+      "password": "",
+      "email": "",
+      "is_superuser": false
+    },
+    "galaxy_credentials": [
+      {
+        "id": "validated",
+        "name": "CoreyTest-validated",
+        "credential_type": "Ansible Galaxy/Automation Hub API Token",
+        "url": "https://aap-aap.apps.ocp.prod.rhlab/api/galaxy/content/validated/",
+        "auth_url": "",
+        "token": "",
+        "enabled": true,
+        "attach_to_org": true
+      },
+      {
+        "id": "published",
+        "name": "CoreyTest-published",
+        "credential_type": "Ansible Galaxy/Automation Hub API Token",
+        "url": "https://aap-aap.apps.ocp.prod.rhlab/api/galaxy/content/published/",
+        "auth_url": "",
+        "token": "",
+        "enabled": true,
+        "attach_to_org": true
+      },
+      {
+        "id": "community",
+        "name": "CoreyTest-community",
+        "credential_type": "Ansible Galaxy/Automation Hub API Token",
+        "url": "https://aap-aap.apps.ocp.prod.rhlab/api/galaxy/content/community/",
+        "auth_url": "",
+        "token": "",
+        "enabled": true,
+        "attach_to_org": true
+      },
+      {
+        "id": "certified",
+        "name": "CoreyTest-certified",
+        "credential_type": "Ansible Galaxy/Automation Hub API Token",
+        "url": "https://aap-aap.apps.ocp.prod.rhlab/api/galaxy/content/rh-certified/",
+        "auth_url": "",
+        "token": "",
+        "enabled": true,
+        "attach_to_org": true
+      },
+      {
+        "id": "galaxy",
+        "name": "Ansible Galaxy",
+        "credential_type": "Ansible Galaxy/Automation Hub API Token",
+        "url": "https://galaxy.ansible.com/",
+        "auth_url": "",
+        "token": "",
+        "enabled": true,
+        "attach_to_org": true
+      }
+    ],
+    "container_registry_credential": {
+      "enabled": true,
+      "name": "CoreyTest-EE",
+      "credential_type": "Container Registry",
+      "host": "https://aap-aap.apps.ocp.prod.rhlab",
+      "username": "",
+      "password": "",
+      "verify_ssl": true
+    },
+    "additional_credentials": [
+      {
+        "name": "",
+        "credential_type": "Machine",
+        "username": "",
+        "password": "",
+        "host": "",
+        "token": "",
+        "ssh_key_data": "",
+        "ssh_key_unlock": "",
+        "become_method": "sudo",
+        "become_username": "root"
+      }
+    ],
+    "machine_credential": {
+      "name": "CoreyTest-CoreyTest",
+      "username": "cloud-user",
+      "ssh_key_data": "",
+      "ssh_key_unlock": "",
+      "become_method": "sudo",
+      "become_username": "root"
+    },
+    "oauth_token": "uFj9Kg638ffiM05WlB4T8JhWrsFs76",
+    "admin_username": "admin",
+    "admin_password": "redhat123",
+    "vault_password": "DCAP#isGreat2020"
+  },
+  "jira": {
+    "enabled": false,
+    "url": "https://example.atlassian.net/",
+    "project_key": "TEST",
+    "custom_ac_field": "customfield_10091",
+    "templates_dir": "templates",
+    "create_subtasks": true,
+    "username": "",
+    "token": ""
+  },
+  "component": "rhel",
+  "selected_component_apps": [
+    "rhel",
+    "rhbk",
+    "rhbk_realm",
+    "rhbk_client",
+    "rhbk_idp",
+    "rhbk_federation"
+  ],
+  "platform": [
+    "rhel",
+    "rhbk"
+  ]
+}

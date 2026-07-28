@@ -1,0 +1,139 @@
+---
+
+
+aap_version: 26
+
+controller_validate_certs: false
+controller_verify_ssl: false
+tower_verify_ssl: false
+validate_certs: false
+verify_ssl: false
+
+controller_bootstrap_organization: "CoreyTest"
+controller_bootstrap_inventory_name: "CoreyTest-inventory"
+controller_bootstrap_project_name: "CoreyTest-project"
+controller_bootstrap_execution_environment_name: "ee-supported-rhel9"
+bootstrap_controller_local_inventory_name: "CoreyTest-inventory"
+bootstrap_controller_rhel_inventory_name: "CoreyTest-RHEL-Inventory"
+bootstrap_controller_idm_inventory_name: "CoreyTest-IDM-Inventory"
+bootstrap_controller_satellite_inventory_name: "CoreyTest-Satellite-Server-Inventory"
+bootstrap_controller_cert_manager_mode: "cert"
+
+controller_bootstrap_creds: "CoreyTest-vault"
+controller_bootstrap_name_prefix: "CoreyTest"
+controller_bootstrap_machine_credential: "CoreyTest-CoreyTest"
+
+bootstrap_controller_hub_publish_ado_collection: false
+bootstrap_controller_hub_mark_ado_validated: false
+bootstrap_controller_hub_force_ado_collection_update: false
+bootstrap_controller_hub_update_collection_only: false
+bootstrap_controller_aap_smoke_test_enabled: false
+bootstrap_controller_project_sync_timeout: 45
+bootstrap_controller_project_sync_retries: 20
+bootstrap_controller_project_sync_delay: 5
+bootstrap_controller_project_playbook_wait_seconds: 45
+bootstrap_controller_component_survey: {}
+bootstrap_controller_hub_push_ee: false
+bootstrap_controller_hub_ee_source_image: "ghcr.io/automation-development-office/ado-ee:latest"
+bootstrap_controller_hub_ee_name: "ado-ee"
+bootstrap_controller_hub_ee_tag: "latest"
+bootstrap_controller_hub_ee_registry: ""
+bootstrap_controller_hub_ee_pull: false
+bootstrap_controller_hub_ee_create_execution_environment: true
+bootstrap_controller_hub_ee_execution_environment_name: ""
+bootstrap_controller_hub_ee_description: ""
+bootstrap_controller_hub_ee_username: ""
+bootstrap_controller_hub_ee_password: ""
+bootstrap_controller_hub_ee_skip_tls_verify: true
+hub_collections:
+  []
+
+controller_bootstrap_controller_organizations:
+  - name: "CoreyTest"
+    description: "CoreyTest"
+
+controller_bootstrap_controller_credentials:
+  - name: "CoreyTest-project-git-token"
+    description: "Git token credential for CoreyTest-project"
+    organization: "CoreyTest"
+    credential_type: Source Control
+    inputs:
+      username: "oauth2"
+      password: "{{ '{{ vault_controller_git_token }}' }}"
+
+  - name: "CoreyTest-vault"
+    description: "CoreyTest-vault"
+    organization: "CoreyTest"
+    credential_type: Vault
+    inputs:
+      vault_password: "{{ '{{ vault_controller_vault_password }}' }}"
+
+  - name: "CoreyTest-CoreyTest"
+    description: "Machine credential for RHEL, Satellite, and patching jobs"
+    organization: "CoreyTest"
+    credential_type: Machine
+    inputs:
+      username: "{{ '{{ vault_machine_credential_username }}' }}"
+      ssh_key_data: "{{ '{{ vault_machine_credential_ssh_key_data }}' }}"
+      ssh_key_unlock: "{{ '{{ vault_machine_credential_ssh_key_unlock }}' }}"
+      become_method: "{{ '{{ vault_machine_credential_become_method }}' }}"
+      become_username: "{{ '{{ vault_machine_credential_become_username }}' }}"
+
+
+
+controller_bootstrap_controller_users: []
+
+controller_bootstrap_controller_projects:
+  - name: "CoreyTest-project"
+    organization: "CoreyTest"
+    scm_type: git
+    scm_url: "https://github.com/ckyle-collab/PreflightTest2.git"
+    scm_branch: "main"
+    credential: "CoreyTest-project-git-token"
+    wait: true
+    update_project: true
+
+controller_bootstrap_controller_inventories:
+  - name: "CoreyTest-inventory"
+    organization: "CoreyTest"
+    description: "Generated local bootstrap inventory"
+    variables: {}
+
+  - name: "CoreyTest-RHEL-Inventory"
+    organization: "CoreyTest"
+    description: "Generated RHEL managed host inventory"
+    variables: {}
+
+bootstrap_controller_controller_hosts:
+  - name: localhost
+    inventory: "CoreyTest-inventory"
+    description: "Local execution host"
+    enabled: true
+    variables:
+      ansible_connection: local
+
+controller_bootstrap_controller_inventory_sources:
+  []
+
+controller_bootstrap_controller_execution_environments: []
+
+controller_bootstrap_controller_labels:
+  - name: "CoreyTest"
+    organization: "CoreyTest"
+
+
+generate_playbook_repo_git_mode: "push"
+generate_playbook_repo_git_push: "True"
+generate_playbook_repo_git_commit: "True"
+generate_playbook_repo_pause_for_push: "False"
+generate_playbook_repo_git_ssl_verify: false
+bootstrap_generate_playbook_repo_git_ssl_verify: false
+generate_playbook_repo_git_auth_mode: "basic"
+bootstrap_generate_playbook_repo_git_auth_mode: "basic"
+generate_playbook_repo_git_url: "https://github.com/ckyle-collab/PreflightTest2.git"
+generate_playbook_repo_git_branch: "main"
+generate_playbook_repo_git_remote: "origin"
+generate_playbook_repo_git_sync_before_push: true
+generate_playbook_repo_git_username: "oauth2"
+bootstrap_generate_playbook_repo_git_username: "oauth2"
+generate_playbook_repo_git_token: "{{ vault_controller_git_token }}"

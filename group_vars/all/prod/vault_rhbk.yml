@@ -1,0 +1,38 @@
+---
+rhbk_tls_cert: null
+rhbk_tls_key: null
+rhbk_admin_user: admin
+rhbk_admin_password: redhat123
+rhbk_federation_name: LDAP
+ldap_config:
+  enabled: 'true'
+  vendor: rhds
+  connectionUrl: ldap://idm.server.lab
+  bindDn: cn=Directory Manager
+  bindCredential: knuckle01
+  usersDn: cn=users,cn=accounts,dc=server,dc=lab
+  authType: simple
+  useTruststoreSpi: ldapsOnly
+  editMode: READ_ONLY
+  syncRegistrations: 'false'
+  priority: '0'
+  cachePolicy: DEFAULT
+  usernameLDAPAttribute: uid
+  rdnLDAPAttribute: uid
+  uuidLDAPAttribute: nsuniqueid
+  userObjectClasses: inetOrgPerson
+ldap_group_config:
+  groups.dn: cn=groups,cn=accounts,dc=server,dc=lab
+  group.name.ldap.attribute: cn
+  group.object.classes: groupOfNames
+  preserve.group.inheritance: 'true'
+  ignore.missing.groups: 'false'
+  membership.ldap.attribute: member
+  membership.attribute.type: DN
+  membership.user.ldap.attribute: dn
+  mode: READ_ONLY
+  user.roles.retrieve.strategy: LOAD_GROUPS_BY_MEMBER_ATTRIBUTE
+component_vault_config:
+  rhbk:
+    federation_bind_password: ''
+federation_bind_password: ''

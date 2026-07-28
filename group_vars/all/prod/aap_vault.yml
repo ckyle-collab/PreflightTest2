@@ -1,0 +1,23 @@
+---
+vault_controller_hostname: "https://aap-aap.apps.ocp.prod.rhlab"
+vault_controller_oauthtoken: "uFj9Kg638ffiM05WlB4T8JhWrsFs76"
+vault_controller_username: "admin"
+vault_controller_password: "redhat123"
+vault_controller_vault_password: "DCAP#isGreat2020"
+vault_controller_git_token: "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"
+vault_aap_additional_credentials:
+  - name: "CoreyTest-"
+    host: ""
+    username: ""
+    password: ""
+    token: ""
+    ssh_key_data: ""
+    ssh_key_unlock: ""
+    become_method: "sudo"
+    become_username: "root"
+    vault_password: ""
+
+vault_aap_galaxy_credentials: []
+vault_aap_galaxy_user_password: ""
+vault_aap_container_registry_username: ""
+vault_aap_container_registry_password: ""
